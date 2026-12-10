@@ -1,18 +1,18 @@
-# SecureMed AI
+# 🏥 SecureMed AI
 
 ### Chest X-ray classification with encrypted patient records
 
 SecureMed AI is a college project that combines deep learning with information security. It lets a user create a fictional patient profile, upload a de-identified chest X-ray, choose a trained model, and optionally save the image and prediction as an encrypted record.
 
-**[Open the live website](https://isc-project.onrender.com/)** · [Application details](website/README.md) · [Training notebook](SecureMed_AI/SecureMed_AI.ipynb)
+**[🌐 Open the live website](https://isc-project.onrender.com/)** · [Application details](website/README.md) · [Training notebook](SecureMed_AI/SecureMed_AI.ipynb)
 
 > Educational demonstration only. Use fictional patient identities and de-identified images. Predictions are dataset classifications, not medical diagnoses. The demo uses temporary cloud storage, so accounts and records may disappear after a restart or redeployment.
 
-## Why this project?
+## 💡 Why this project?
 
 An image classifier is only one part of a medical-record application. The surrounding system must also decide who can access a record, protect stored information, detect tampering, and preserve a history of actions. SecureMed demonstrates these concerns together in a complete website.
 
-## Features
+## ✨ Features
 
 | Patient workspace | Administrator dashboard |
 | --- | --- |
@@ -26,7 +26,7 @@ An image classifier is only one part of a medical-record application. The surrou
 
 The administrator manages accounts and operational metadata. Admin privileges do **not** grant access to decrypted patient details, X-ray images, or individual prediction contents.
 
-## How it works
+## 🔄 How it works
 
 ```mermaid
 flowchart TD
@@ -46,7 +46,7 @@ flowchart TD
 
 The training pipeline is separate: the notebook prepares the dataset, trains and evaluates models, and saves checkpoints. The website loads those checkpoints for inference; it does not train a model on each upload.
 
-## Models and dataset
+## 🧠 Models and dataset
 
 | Model | Approach | Checkpoint |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Patient symptoms, symptom duration, and medical history are stored with the prof
 
 Training uses the [Chest X-Ray Images (Pneumonia) dataset on Kaggle](https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia). The dataset stays in its dataset directory and is never bulk-imported into SQLite. The notebook contains the training procedure, evaluation outputs, and model comparison; consult those artifacts for experimental results.
 
-## Security and storage
+## 🔐 Security and storage
 
 - **Password protection:** Argon2id hashes; no recoverable plaintext passwords in the database.
 - **Sessions:** expiring HttpOnly, SameSite cookies and CSRF protection for write requests; secure cookies for HTTPS hosting.
@@ -73,7 +73,7 @@ Training uses the [Chest X-Ray Images (Pneumonia) dataset on Kaggle](https://www
 
 The database still contains ordinary account and operational metadata. Encryption does not make the whole database opaque, and audit logs are not tamper-proof against a host administrator.
 
-## Repository structure
+## 📂 Repository structure
 
 ```text
 ISC_PROJECT/
@@ -104,7 +104,7 @@ ISC_PROJECT/
 
 Local runtime files such as `website/securemed_web.db` and `website/vault_key.dpapi` are excluded from Git. A legacy notebook demonstration database may also exist under `SecureMed_AI`; it is separate from the website database. Presentation artifacts may be present under `output/`.
 
-## Run locally
+## 💻 Run locally
 
 Use **Python 3.13**, **Node.js 22**, npm, and Git. Run these PowerShell commands from the repository root:
 
@@ -131,7 +131,7 @@ npm.cmd --prefix website run dev
 
 Vite forwards `/api` requests to the backend on port 8000.
 
-### Accounts and encryption keys
+### 🔑 Accounts and encryption keys
 
 Patients register through **Create account**. Create the sole local administrator privately:
 
@@ -143,7 +143,7 @@ Use the same website sign-in page for both roles. There are no default admin cre
 
 On Windows, the default encryption key is protected with Windows DPAPI. On Linux or cloud hosting, set `SECUREMED_ENCRYPTION_KEY` to a base64-encoded 32-byte random secret. Keep the secret outside source control and preserve it for as long as its encrypted records are needed. The app does not automatically load a `.env` file.
 
-## Deployment
+## 🚀 Deployment
 
 The live demonstration is hosted at **https://isc-project.onrender.com/**. The root Dockerfile builds React and installs CPU-only PyTorch, then runs one FastAPI worker. The repository's Render configuration selects the free demonstration plan and temporary SQLite storage.
 
@@ -161,7 +161,7 @@ Render's supplied `RENDER_EXTERNAL_URL` is used when no custom origin is configu
 
 The demo can take time to start after inactivity and may lose records when restarted. Keep a local version ready for presentations. Run a single backend worker because unsaved drafts are process-local.
 
-## Verification
+## ✅ Verification
 
 ```powershell
 .\.venv\Scripts\python.exe -B website/test_api.py
@@ -172,8 +172,12 @@ The API checks use a disposable database and generated secrets. They exercise bo
 
 The API suite needs the local dataset sample under `archive/chest_xray/test/NORMAL/`. This is a test-fixture requirement, not a deployment requirement. The frontend build checks the production bundle; it does not replace a browser test.
 
-## Training and further work
+## 🔬 Training and further work
 
 Open `SecureMed_AI/SecureMed_AI.ipynb` to inspect or rerun training. Its setup cells describe research dependencies and dataset discovery. Training is separate from application startup and can replace checkpoint files, so preserve existing checkpoints when comparing new experiments.
 
 Future improvements could include persistent hosted storage, external encrypted image storage, password recovery, stronger operational monitoring, and broader model evaluation. The current project is intended for learning and demonstration, not clinical deployment.
+
+## Demo sample
+
+The [sample folder](sample/) contains [one sample X-ray](sample/sample_xray.jpeg) and [fictional patient inputs with instructions](sample/sample_inputs.txt). Use these for your presentation. The fictional profile is unrelated to the person in the dataset image; the source label is NORMAL, but a model prediction may differ.

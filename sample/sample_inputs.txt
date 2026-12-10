@@ -1,0 +1,30 @@
+﻿SECUREMED AI - FICTIONAL DEMONSTRATION INPUTS
+
+Patient name: Alex Morgan
+Age: 8
+Sex: Male
+Patient reference: DEMO-001
+Symptoms: No symptoms (fictional demonstration)
+Symptom duration: Not applicable
+Relevant medical history: No known conditions (fictional demonstration)
+
+Image to upload: sample_xray.jpeg
+Model: ResNet18 (or choose Custom CNN to compare)
+
+All patient details above are invented and are not the identity or history
+of the person whose X-ray appears in the dataset.
+
+HOW TO USE
+1. Create your own patient account or sign in. Choose your own password.
+2. Enter the fictional details above and save the patient profile.
+3. Upload sample_xray.jpeg and select a model.
+4. Run prediction. Optionally choose Save encrypted record.
+5. Open My account > Saved records to view the saved result.
+
+IMAGE SOURCE
+Original local file: archive/chest_xray/test/NORMAL/IM-0001-0001.jpeg
+Dataset: Chest X-Ray Images (Pneumonia)
+Source: https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia
+Dataset label: NORMAL. This is the source label, not a guaranteed model output.
+The image was copied without resizing, recompression, or other changes.
+Use only for the educational demonstration; this is not medical advice.
