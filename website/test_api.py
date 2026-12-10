@@ -1,4 +1,4 @@
-"""Run with .venv/Scripts/python.exe -B SecureMed_AI/website/test_api.py."""
+"""Run with .venv/Scripts/python.exe -B website/test_api.py."""
 import io
 import secrets
 import tempfile

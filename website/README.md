@@ -10,7 +10,7 @@ From `D:\SEM_5\ISC\ISC_PROJECT`:
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-Open http://127.0.0.1:8000. The launcher builds React if needed, then serves the built site and API together on one origin. No CORS setup is needed. For frontend changes, run `npm.cmd run build` inside `SecureMed_AI/website` and restart the server. Development can use `npm.cmd run dev` there, with FastAPI running on port 8000; Vite proxies `/api`.
+Open http://127.0.0.1:8000. The launcher builds React if needed, then serves the built site and API together on one origin. No CORS setup is needed. For frontend changes, run `npm.cmd run build` inside `website` and restart the server. Development can use `npm.cmd run dev` there, with FastAPI running on port 8000; Vite proxies `/api`.
 
 ## Website navigation
 
@@ -23,7 +23,7 @@ Profiles include optional symptoms, symptom duration, and relevant medical histo
 1. Privately create the single admin account from PowerShell at the project root:
 
    ```powershell
-   .\.venv\Scripts\python.exe -B SecureMed_AI\website\manage_admin.py
+   .\.venv\Scripts\python.exe -B website\manage_admin.py
    ```
 
    Choose your username and password at the prompts (password input is hidden). There are no default credentials, public admin registration, or role selectors. Use the same website sign-in page as everyone else; the backend supplies the account role. Existing admin accounts are preserved and a second admin is rejected.
@@ -46,7 +46,7 @@ Uploads are validated by file contents, dimensions, and size (default 10 MB, con
 ## Verification
 
 ```powershell
-.\.venv\Scripts\python.exe -B SecureMed_AI\website\test_api.py
+.\.venv\Scripts\python.exe -B website\test_api.py
 ```
 
 Tests run on a disposable SQLite database with generated secrets and exercise both actual model checkpoints. `npm.cmd run build` validates the React production bundle.
@@ -55,6 +55,6 @@ Tests run on a disposable SQLite database with generated secrets and exercise bo
 
 This is a local educational demonstration, not a clinical system or regulatory-compliant deployment. Use fictional identities and public de-identified images only. Model scores are not calibrated probabilities. Administrators of the host OS can access application memory; encrypted fields do not conceal all database metadata or ensure availability. Audit records are not tamper-proof against filesystem operators.
 
-Run one backend worker: unsaved prediction drafts are process-local and expire after ten minutes (purged during subsequent prediction activity or logout). Restarting discards drafts, but saved records persist. The frontend makes clear when saving succeeds. Remote deployment requires HTTPS, secure cookies (`SECUREMED_HTTPS=1`), an explicitly configured origin and trusted host, managed secrets, backups, stronger abuse controls, and security review. Do not expose this default local configuration publicly.
+Run one backend worker: unsaved prediction drafts are process-local and expire after ten minutes (purged during subsequent prediction activity or logout). Restarting discards drafts. Saved records persist only when the database is on persistent storage; the free cloud demo uses temporary storage. The frontend makes clear when saving succeeds. Remote deployment requires HTTPS, secure cookies (`SECUREMED_HTTPS=1`), an explicitly configured origin and trusted host, managed secrets, backups, stronger abuse controls, and security review. Do not expose this default local configuration publicly.
 
 For growth, migrate SQLite to PostgreSQL and encrypted BLOBs to separately encrypted object/file storage. Retain ownership checks, authenticated image references, protected keys and atomic migration verification. Neither migration is needed for this demonstration.

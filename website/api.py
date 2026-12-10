@@ -32,7 +32,7 @@ from cryptography.exceptions import InvalidTag
 from database import users, profiles, sessions, images, predictions, audit, settings, attempts
 from keys import backend_key
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent))
+sys.path.insert(0, str(ROOT.parent / 'SecureMed_AI'))
 import research_support as shared
 # Keep accepted uploads in RAM instead of spooling plaintext image files to disk.
 MultiPartParser.spool_max_size = shared.MAX_UPLOAD + 1024*1024
